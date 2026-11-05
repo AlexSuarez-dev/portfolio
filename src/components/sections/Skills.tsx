@@ -5,6 +5,7 @@ import { tr, type Dictionary } from "@/i18n/dictionaries";
 import { cn, Label, Led } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
 import { TechTile } from "../ui/TechIcon";
+import { CeilingLight } from "../ui/Wall";
 
 /** Etiqueta "en curso" con LED, para lo que sigue activo. */
 function Ongoing({ label }: { label: string }) {
@@ -23,8 +24,9 @@ function Ongoing({ label }: { label: string }) {
  */
 export function Skills({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
-    <section id="experience" className="border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap gap-5 px-5 py-20 sm:px-8 sm:py-24">
+    <section id="experience" className="relative border-t border-line">
+      <CeilingLight side="right" />
+      <div className="relative mx-auto flex max-w-[1200px] flex-wrap gap-5 px-5 py-20 sm:px-8 sm:py-24">
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
           <Reveal>
             <div className="card flex flex-col gap-5 p-7">

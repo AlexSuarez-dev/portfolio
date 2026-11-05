@@ -22,9 +22,8 @@ export const profile = {
   // y escribe aquí "/cv/cv-alejandro-manzanares.pdf".
   cv: "",
 
-  // TODO: guarda tu foto como public/images/personal/retrato.jpg
-  // y escribe aquí "/images/personal/retrato.jpg".
-  photo: "",
+  // Foto de "Sobre mí" (vertical 4:5).
+  photo: "/images/personal/escritorio.jpg",
 
   // Se usa en el SEO y en la imagen que aparece al compartir el enlace.
   role: {

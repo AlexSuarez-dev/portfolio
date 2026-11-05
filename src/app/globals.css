@@ -9,7 +9,7 @@
    - Tres rojos con un uso cada uno: --tube (el tubo de neón y sus luces),
      --accent (texto rojo, AA sobre el fondo) y --fill (botones con texto blanco).
    - --line es decorativa; --control es el borde de botones y campos (≥ 3:1).
-   En claro el neón está "apagado": mismo rojo, sin brillo, ladrillo casi invisible. */
+   En claro el neón está "apagado": mismo rojo, sin brillo ni luz, ladrillo casi invisible. */
 :root,
 [data-theme="dark"] {
   --bg: #0a0807;
@@ -29,7 +29,11 @@
   --hi: rgb(255 255 255 / 0.05);
   --hatch: #241a18;
   --scrim: rgb(10 8 7 / 0.78);
-  --wall-opacity: 0.9;
+  /* Pared de toda la web: velo sobre el ladrillo (cuánto se oscurece lejos
+     de los neones) y color de la luz que lo ilumina cerca de ellos. */
+  --wall-veil: rgb(10 8 7 / 0.66);
+  --lamp: rgb(122 52 48);
+  --lamp-strong: rgb(168 78 72);
   color-scheme: dark;
 }
 
@@ -51,7 +55,9 @@
   --hi: rgb(255 255 255 / 0);
   --hatch: #d3d9dd;
   --scrim: rgb(22 17 15 / 0.55);
-  --wall-opacity: 0.06;
+  --wall-veil: rgb(238 242 244 / 0.95);
+  --lamp: transparent;
+  --lamp-strong: transparent;
   color-scheme: light;
 }
 
@@ -79,10 +85,16 @@
 }
 
 /* ── Base ─────────────────────────────────────────────── */
+/* La pared de ladrillo es el fondo de toda la página (va en <html> para
+   que las luces, con z-index negativo, se pinten encima del ladrillo y
+   debajo del contenido). El velo la deja en penumbra lejos de los neones. */
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background: var(--bg);
+  background:
+    linear-gradient(var(--wall-veil), var(--wall-veil)),
+    url("/images/brick.svg") 0 0 / 384px 168px repeat,
+    var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,7 +104,6 @@ html {
 }
 
 body {
-  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   transition:
@@ -153,20 +164,26 @@ section[id],
    (p. ej. hover:border-line-strong) puedan sobrescribirlas. */
 @layer components {
   /* ── Pared de ladrillo y luz del neón ─────────────────── */
-  .brick-wall {
-    background: url("/images/brick.svg") 0 0 / 384px 168px repeat;
-    opacity: var(--wall-opacity);
+  /* Luz de un neón sobre la pared. "color-dodge" aclara más el ladrillo que
+     la junta, así que la textura aparece con la luz en vez de teñirse de rojo.
+     Se coloca con <Lamp> (z-index negativo: debajo del contenido). */
+  .lamp {
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+    background: radial-gradient(
+      ellipse var(--lamp-size, 560px 440px) at var(--lamp-at, 50% 0%),
+      var(--lamp-color, var(--lamp)),
+      transparent 72%
+    );
+  }
+  [data-theme="light"] .lamp {
+    display: none;
   }
   .light-cone {
     background: radial-gradient(ellipse 46% 62% at 50% 0%, var(--cone), transparent 72%);
   }
   .light-cone-center {
     background: radial-gradient(ellipse 34% 46% at 50% 52%, var(--cone), transparent 72%);
-  }
-  .wall-shade {
-    background:
-      radial-gradient(ellipse 52% 72% at 50% 8%, transparent 0, var(--bg) 82%),
-      linear-gradient(to bottom, transparent 60%, var(--bg) 100%);
   }
 
   /* Tubo de neón: brillo estático (se pinta una vez, no se anima). */

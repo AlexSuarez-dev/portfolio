@@ -4,9 +4,11 @@ import type { Locale } from "@/i18n/config";
 import { tr, type Dictionary } from "@/i18n/dictionaries";
 import { ArrowIcon, DownloadIcon, GitHubIcon } from "../ui/icons";
 import { ButtonLink, Led } from "../ui/primitives";
+import { Lamp } from "../ui/Wall";
 
 /**
- * Inicio: un tubo de neón colgado del techo ilumina la pared de ladrillo.
+ * Inicio: un tubo de neón colgado del techo ilumina la pared de ladrillo
+ * (el ladrillo es el fondo de toda la web; aquí es donde más luz recibe).
  * Todo se pinta visible desde el primer momento (sin Reveal) para no
  * retrasar la carga. Las clases intro-* solo animan durante la intro.
  */
@@ -20,9 +22,9 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
   return (
     <section id="top" className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden">
-      <div aria-hidden className="brick-wall absolute inset-0" />
+      {/* La pared es el fondo de toda la web; aquí la ilumina el tubo grande. */}
+      <Lamp strong at="50% 0%" size="62% 88%" className="intro-glow" />
       <div aria-hidden className="light-cone intro-glow absolute inset-0" />
-      <div aria-hidden className="wall-shade absolute inset-0" />
 
       {/* El tubo, con sus dos cables. */}
       <div aria-hidden className="above-intro absolute top-0 left-1/2 h-16 w-[560px] max-w-[80%] -translate-x-1/2">

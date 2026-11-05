@@ -5,12 +5,14 @@ import { tr, type Dictionary } from "@/i18n/dictionaries";
 import { Photo } from "../ui/Photo";
 import { Label, SectionHeading } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
+import { CeilingLight } from "../ui/Wall";
 
 /** Sobre mí, cómo trabajo (hábitos) y fuera del código (hobbies). */
 export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
-    <section id="about" className="border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-14 px-5 py-20 sm:px-8 sm:py-24">
+    <section id="about" className="relative border-t border-line">
+      <CeilingLight side="left" />
+      <div className="relative mx-auto flex max-w-[1200px] flex-col gap-14 px-5 py-20 sm:px-8 sm:py-24">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:gap-16">
           <Reveal className="flex flex-col gap-6">
             <SectionHeading label={dict.about.label} title={dict.about.title} />

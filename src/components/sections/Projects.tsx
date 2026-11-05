@@ -8,6 +8,7 @@ import { NutriPhone } from "../ui/NutriPhone";
 import { Photo } from "../ui/Photo";
 import { ButtonLink, Label, Led } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
+import { CeilingLight, Lamp } from "../ui/Wall";
 import { TechTile } from "../ui/TechIcon";
 
 export function Projects({ lang, dict }: { lang: Locale; dict: Dictionary }) {
@@ -15,8 +16,9 @@ export function Projects({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const others = projects.filter((p) => p !== featured);
 
   return (
-    <section id="projects" className="border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-7 px-5 py-20 sm:px-8 sm:py-24">
+    <section id="projects" className="relative border-t border-line">
+      <CeilingLight side="left" />
+      <div className="relative mx-auto flex max-w-[1200px] flex-col gap-7 px-5 py-20 sm:px-8 sm:py-24">
         {featured && <Featured project={featured} lang={lang} dict={dict} />}
         {others.map((project) => (
           <Reveal key={project.slug}>
@@ -61,6 +63,7 @@ function Featured({ project: p, lang, dict }: { project: Project; lang: Locale; 
       {/* Pilares: tres pantallas de la app; la del centro, animada. */}
       {p.screens && (
         <div className="relative pt-8 pb-2 sm:pt-12">
+          <Lamp strong at="50% 50%" size="48% 58%" />
           <div aria-hidden className="light-cone-center absolute inset-0" />
           <div className="relative flex flex-wrap items-end justify-center gap-x-12 gap-y-14">
             {p.screens.map((screen, i) => (

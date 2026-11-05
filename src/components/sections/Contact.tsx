@@ -4,11 +4,13 @@ import { CopyEmail } from "../ui/CopyEmail";
 import { FeedbackLink } from "../ui/FeedbackWidget";
 import { DownloadIcon, GitHubIcon, LinkedInIcon } from "../ui/icons";
 import { ButtonLink } from "../ui/primitives";
+import { Lamp } from "../ui/Wall";
 
 /** Cierre: "¿Hablamos?" bajo la luz de un segundo tubo de neón. */
 export function Contact({ dict }: { dict: Dictionary }) {
   return (
     <section id="contact" className="relative overflow-hidden border-t border-line">
+      <Lamp size="640px 460px" />
       <div aria-hidden className="light-cone absolute inset-0" />
       <div aria-hidden className="neon-bar absolute top-0 left-1/2 h-[3px] w-80 -translate-x-1/2 rounded-b-full" />
       <div className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-5 px-5 py-28 text-center sm:px-8">
