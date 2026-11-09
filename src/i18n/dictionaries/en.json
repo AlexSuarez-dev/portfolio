@@ -36,12 +36,13 @@
     "replay": "Watch it load again",
     "stack": "Stack"
   },
-  "experience": { "label": "Experience" },
+  "experience": { "label": "Experience", "current": "Current" },
+  "education": { "label": "Education", "current": "In progress" },
   "skills": { "label": "Stack", "concepts": "Concepts" },
   "about": {
     "label": "About",
     "title": "A bit about me",
-    "photoAlt": "Portrait of Alejandro Manzanares",
+    "photoAlt": "Alejandro Manzanares coding at his desk with two monitors",
     "habits": "How I work",
     "hobbies": "Away from the code"
   },

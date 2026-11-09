@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { AppDemo } from "@/content/projects";
 import { cn } from "./primitives";
@@ -8,6 +8,10 @@ import { cn } from "./primitives";
 const RING = 2 * Math.PI * 52; // circunferencia del anillo (r = 52 en un viewBox de 120)
 const EASE = [0.22, 1, 0.36, 1] as const;
 const noop = () => () => {};
+const SKELETON_MS = 700; // lo que dura el esqueleto, con el móvil ya a la vista
+const VISIBLE = 0.9; // cuánto del móvil tiene que verse para empezar
+const HEADER = 68; // la cabecera fija tapa esta franja de arriba
+const THRESHOLDS = Array.from({ length: 21 }, (_, i) => i / 20);
 
 /** Número que sube de 0 a `value` cuando `run` pasa a true. */
 function Counter({ value, run, delay = 0 }: { value: number; run: boolean; delay?: number }) {
@@ -28,34 +32,58 @@ function Counter({ value, run, delay = 0 }: { value: number; run: boolean; delay
 
 /**
  * Pantalla de inicio de NutriApp recreada en HTML (no es una foto):
- * al entrar en pantalla sale un esqueleto de carga y después se rellenan
- * el anillo, las barras y los números. Con "reducir movimiento", o sin JS,
- * se ve directamente el estado final.
+ * espera con un esqueleto de carga hasta que el móvil se ve casi entero
+ * y, tras un momento a la vista, se rellenan el anillo, las barras y los
+ * números. Si pasas de largo haciendo scroll, sigue esperando.
+ * Con "reducir movimiento", o sin JS, se ve directamente el estado final.
  */
 export function NutriPhone({ demo, label, replayLabel }: { demo: AppDemo; label: string; replayLabel: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const phoneRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   // false en el servidor y al hidratar, true después: así sin JS se ve el estado final.
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const armed = hydrated && !reduce; // la pantalla empieza "vacía" y se carga al verla
   const [loaded, setLoaded] = useState(false);
-  const [run, setRun] = useState(0); // cambia al pulsar "ver la carga otra vez"
 
-  // Esqueleto de carga 650 ms y después se rellenan los datos.
+  // Empieza a cargar solo cuando el móvil se ve casi entero (o, en pantallas
+  // bajas, cuando ocupa casi toda la altura) y sigue a la vista durante el
+  // esqueleto. Si sale de la pantalla antes, se cancela y vuelve a esperar.
   useEffect(() => {
-    if (!armed || !inView) return;
-    const t = setTimeout(() => setLoaded(true), 650);
-    return () => clearTimeout(t);
-  }, [armed, inView, run]);
+    const el = phoneRef.current;
+    if (!armed || loaded || !el) return;
+    let timer: number | undefined;
+    const stop = () => {
+      window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const room = entry.rootBounds?.height ?? window.innerHeight;
+        const seen =
+          entry.isIntersecting &&
+          (entry.intersectionRatio >= VISIBLE || entry.intersectionRect.height >= room * VISIBLE);
+        if (!seen) return stop();
+        if (timer !== undefined) return;
+        // Si la intro aún tapa la página, espera a que se aparte.
+        const intro = document.documentElement.dataset.intro === "play" ? 1600 : 0;
+        timer = window.setTimeout(() => setLoaded(true), SKELETON_MS + intro);
+      },
+      { rootMargin: `-${HEADER}px 0px 0px 0px`, threshold: THRESHOLDS },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop();
+    };
+  }, [armed, loaded]);
 
   const full = !armed || loaded;
   const animating = armed && loaded;
   const ratio = Math.min(demo.kcal / demo.kcalGoal, 1);
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-5">
-      <div className="rounded-[46px] border border-control bg-[#050404] p-2.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.04),0_40px_80px_-40px_rgb(0_0_0/0.8)]">
+    <div className="flex flex-col items-center gap-5">
+      <div ref={phoneRef} className="rounded-[46px] border border-control bg-[#050404] p-2.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.04),0_40px_80px_-40px_rgb(0_0_0/0.8)]">
         <div
           role="img"
           aria-label={label}
@@ -118,7 +146,7 @@ export function NutriPhone({ demo, label, replayLabel }: { demo: AppDemo; label:
               ))}
             </div>
 
-            <p className="mt-[22px] text-[15px] font-bold">Comidas de hoy</p>
+            <p className="mt-[22px] text-[15px] font-bold">{demo.mealsTitle}</p>
             {full ? (
               <div
                 className={cn("mt-3 border-b border-[#3a3a3a] pb-3", animating && "animate-[slide-in_0.45s_cubic-bezier(0.22,1,0.36,1)_1.1s_both]")}
@@ -155,10 +183,7 @@ export function NutriPhone({ demo, label, replayLabel }: { demo: AppDemo; label:
       {armed && (
         <button
           type="button"
-          onClick={() => {
-            setLoaded(false);
-            setRun((r) => r + 1);
-          }}
+          onClick={() => setLoaded(false)}
           className="min-h-10 rounded-[10px] border border-dashed border-control px-3.5 font-mono text-sm text-muted transition-colors hover:border-fg hover:text-fg"
         >
           ↻ {replayLabel}

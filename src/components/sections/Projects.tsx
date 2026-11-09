@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { Fragment } from "react";
-import { projects, type Project } from "@/content/projects";
+import { demoIn, projects, type Project } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import { tr, type Dictionary } from "@/i18n/dictionaries";
 import { ArrowIcon, GitHubIcon, LockIcon } from "../ui/icons";
@@ -7,6 +8,7 @@ import { NutriPhone } from "../ui/NutriPhone";
 import { Photo } from "../ui/Photo";
 import { ButtonLink, Label, Led } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
+import { CeilingLight, Lamp } from "../ui/Wall";
 import { TechTile } from "../ui/TechIcon";
 
 export function Projects({ lang, dict }: { lang: Locale; dict: Dictionary }) {
@@ -14,8 +16,9 @@ export function Projects({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const others = projects.filter((p) => p !== featured);
 
   return (
-    <section id="projects" className="border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-7 px-5 py-20 sm:px-8 sm:py-24">
+    <section id="projects" className="relative border-t border-line">
+      <CeilingLight side="left" />
+      <div className="relative mx-auto flex max-w-[1200px] flex-col gap-7 px-5 py-20 sm:px-8 sm:py-24">
         {featured && <Featured project={featured} lang={lang} dict={dict} />}
         {others.map((project) => (
           <Reveal key={project.slug}>
@@ -37,7 +40,7 @@ function LiveTag({ label }: { label: string }) {
 }
 
 function Featured({ project: p, lang, dict }: { project: Project; lang: Locale; dict: Dictionary }) {
-  const demo = p.appDemo;
+  const demo = p.appDemo && demoIn(p.appDemo, lang);
   const phoneLabel = demo
     ? `${p.title}: ${demo.kcal} / ${demo.kcalGoal} kcal; ${demo.macros.map((m) => `${m.label} ${m.value} / ${m.goal} g`).join("; ")}.`
     : p.title;
@@ -47,6 +50,9 @@ function Featured({ project: p, lang, dict }: { project: Project; lang: Locale; 
       <Reveal className="flex flex-col gap-3.5">
         <Label>{dict.projects.featured}</Label>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+          {p.icon && (
+            <Image src={p.icon} alt="" width={64} height={64} className="size-12 shrink-0 sm:size-16" />
+          )}
           <h2 className="text-5xl font-semibold tracking-[-0.045em] sm:text-[64px] sm:leading-none">{p.title}</h2>
           {p.live && <LiveTag label={dict.projects.live} />}
           <span className="text-[15px] text-muted">{tr(p.context, lang)}</span>
@@ -57,6 +63,7 @@ function Featured({ project: p, lang, dict }: { project: Project; lang: Locale; 
       {/* Pilares: tres pantallas de la app; la del centro, animada. */}
       {p.screens && (
         <div className="relative pt-8 pb-2 sm:pt-12">
+          <Lamp strong at="50% 50%" size="48% 58%" />
           <div aria-hidden className="light-cone-center absolute inset-0" />
           <div className="relative flex flex-wrap items-end justify-center gap-x-12 gap-y-14">
             {p.screens.map((screen, i) => (
@@ -69,16 +76,16 @@ function Featured({ project: p, lang, dict }: { project: Project; lang: Locale; 
                 ) : (
                   <div data-theme="dark" className="rounded-[46px] border border-control bg-[#050404] p-2.5">
                     <Photo
-                      src={screen.image?.src}
+                      src={screen.image && tr(screen.image.src, lang)}
                       alt={screen.image ? tr(screen.image.alt, lang) : tr(screen.title, lang)}
                       pendingText={dict.photo.pending}
-                      sizes="260px"
+                      sizes="248px"
                       framed={false}
-                      className="h-[540px] w-[240px] rounded-[36px] bg-[#0c0b0b]"
+                      className="h-[520px] w-[248px] rounded-[36px] bg-[#0c0b0b]"
                     />
                   </div>
                 )}
-                <figcaption className="flex max-w-[280px] flex-col items-center gap-1.5 text-center">
+                <figcaption className="flex max-w-[280px] flex-col items-center gap-1.5 text-center md:min-h-[124px]">
                   <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-[17px] font-semibold">{tr(screen.title, lang)}</span>
                   <span className="text-[15px] leading-normal text-muted">{tr(screen.text, lang)}</span>
@@ -135,8 +142,12 @@ function Featured({ project: p, lang, dict }: { project: Project; lang: Locale; 
                 </Fragment>
               ))}
             </div>
-            {p.architectureNote && (
-              <p className="border-t border-line px-5 py-3.5 font-mono text-sm text-muted">{tr(p.architectureNote, lang)}</p>
+            {p.architectureNotes && p.architectureNotes.length > 0 && (
+              <ul className="flex flex-col gap-1.5 border-t border-line px-5 py-3.5 font-mono text-sm text-muted">
+                {p.architectureNotes.map((note) => (
+                  <li key={note.en}>{tr(note, lang)}</li>
+                ))}
+              </ul>
             )}
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line px-5 py-[18px]">
               <ul aria-label={dict.projects.stack} className="flex flex-wrap gap-2">

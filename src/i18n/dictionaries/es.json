@@ -36,12 +36,13 @@
     "replay": "Ver la carga otra vez",
     "stack": "Stack"
   },
-  "experience": { "label": "Experiencia" },
+  "experience": { "label": "Experiencia", "current": "Actual" },
+  "education": { "label": "Formación", "current": "En curso" },
   "skills": { "label": "Stack", "concepts": "Conceptos" },
   "about": {
     "label": "Sobre mí",
     "title": "Un poco de mí",
-    "photoAlt": "Retrato de Alejandro Manzanares",
+    "photoAlt": "Alejandro Manzanares programando en su escritorio, con dos monitores",
     "habits": "Cómo trabajo",
     "hobbies": "Fuera del código"
   },

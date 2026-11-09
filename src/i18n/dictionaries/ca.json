@@ -36,12 +36,13 @@
     "replay": "Tornar a veure la càrrega",
     "stack": "Stack"
   },
-  "experience": { "label": "Experiència" },
+  "experience": { "label": "Experiència", "current": "Actual" },
+  "education": { "label": "Formació", "current": "En curs" },
   "skills": { "label": "Stack", "concepts": "Conceptes" },
   "about": {
     "label": "Sobre mi",
     "title": "Una mica de mi",
-    "photoAlt": "Retrat d'Alejandro Manzanares",
+    "photoAlt": "Alejandro Manzanares programant al seu escriptori, amb dos monitors",
     "habits": "Com treballo",
     "hobbies": "Fora del codi"
   },
