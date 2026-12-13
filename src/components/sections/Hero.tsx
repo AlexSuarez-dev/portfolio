@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/i18n/config";
 import { tr, type Dictionary } from "@/i18n/dictionaries";
+import { Circuito } from "../ui/Circuito";
+import { Forja } from "../ui/Forja";
 import { ArrowIcon, DownloadIcon, GitHubIcon } from "../ui/icons";
 import { AccentLine, ButtonLink, Escama, Visor } from "../ui/primitives";
 
@@ -15,6 +16,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
   return (
     <section id="top" className="atm-carmesi relative overflow-hidden">
+      <Circuito flip className="absolute right-0 bottom-0 hidden w-[520px] opacity-90 lg:block" />
       <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-14 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
         <div className="flex flex-col items-start gap-7">
           <a
@@ -81,17 +83,10 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </ul>
         </div>
 
-        {/* Logo oficial: entero, sin tocar y con su fondo negro, dentro del visor. */}
+        {/* Logo oficial (entero, sin tocar, con su fondo negro) dentro del visor,
+            con la aparición del logo de la marca, sin la firma. */}
         <Visor className="mx-auto w-full max-w-[320px] lg:max-w-[400px]">
-          <Image
-            src="/brand/logo-oficial-dragon.png"
-            alt={dict.hero.logoAlt}
-            width={1254}
-            height={1254}
-            priority
-            sizes="(min-width: 1024px) 368px, 296px"
-            className="block aspect-square w-full"
-          />
+          <Forja alt={dict.hero.logoAlt} priority sizes="(min-width: 1024px) 368px, 296px" inicio="carga" />
         </Visor>
       </div>
     </section>

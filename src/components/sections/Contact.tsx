@@ -1,22 +1,21 @@
-import Image from "next/image";
 import { profile } from "@/content/profile";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { Circuito } from "../ui/Circuito";
 import { CopyEmail } from "../ui/CopyEmail";
+import { Forja } from "../ui/Forja";
 import { FeedbackLink } from "../ui/FeedbackWidget";
 import { DownloadIcon, GitHubIcon, LinkedInIcon } from "../ui/icons";
-import { ButtonLink, SectionHeading } from "../ui/primitives";
+import { ButtonLink, SectionHeading, Visor } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
 import { Firma } from "./Header";
 import { SECTION_TOTAL, sectionIndex } from "./order";
 
-// Lema de la marca (firma vertical). Va siempre en castellano, como la marca.
-const LEMA = "Maestría progresiva · Fuerza controlada · Evolución constante";
-
-/** Cierre: "¿Hablamos?" y la firma vertical de la marca (dragón + ALEX MS + lema). */
+/** Cierre: "Contáctame" y el logo, que vuelve a forjarse al llegar. */
 export function Contact({ dict }: { dict: Dictionary }) {
   return (
-    <section id="contact" className="atm-carmesi border-t border-linea">
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-16 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <section id="contact" className="atm-carmesi relative overflow-hidden border-t border-linea">
+      <Circuito flip className="absolute right-0 bottom-0 hidden w-[520px] opacity-90 lg:block" />
+      <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-16 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Reveal className="flex flex-col items-start gap-8">
           <SectionHeading index={sectionIndex.contact} total={SECTION_TOTAL} title={dict.contact.title} />
           <p className="max-w-[520px] text-lg leading-relaxed text-parrafo">{dict.contact.text}</p>
@@ -46,29 +45,10 @@ export function Contact({ dict }: { dict: Dictionary }) {
           </div>
         </Reveal>
 
-        {/* Firma vertical: el dragón vectorizado (versión sobre oscuro o sobre claro según el tema). */}
-        <Reveal delay={0.08} className="flex flex-col items-center gap-5 text-center">
-          <Image
-            src="/brand/dragon-carmesi-oscuro.png"
-            alt=""
-            width={2048}
-            height={2048}
-            sizes="240px"
-            className="solo-noche h-auto w-[240px]"
-          />
-          <Image
-            src="/brand/dragon-carmesi-claro.png"
-            alt=""
-            width={2048}
-            height={2048}
-            sizes="240px"
-            className="solo-hueso h-auto w-[240px]"
-          />
-          <span className="font-display engordada text-3xl leading-none text-tinta">ALEX MS</span>
-          <p lang="es" className="max-w-[260px] font-mono text-xs leading-relaxed tracking-[0.04em] text-suave uppercase">
-            {LEMA}
-          </p>
-        </Reveal>
+        {/* El logo vuelve a aparecer: se forja cuando llegas al cierre. */}
+        <Visor className="mx-auto w-full max-w-[300px] lg:max-w-[340px]">
+          <Forja alt="" sizes="(min-width: 1024px) 308px, 268px" inicio="visto" />
+        </Visor>
       </div>
     </section>
   );

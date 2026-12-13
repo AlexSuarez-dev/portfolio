@@ -8,6 +8,7 @@ import { NutriPhone } from "../ui/NutriPhone";
 import { Photo } from "../ui/Photo";
 import { buttonStyles, Cifra, cn, Nums, Section, SectionHeading } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
+import { Tarjeta } from "../ui/Tarjeta";
 import { TechTile } from "../ui/TechIcon";
 import { SECTION_TOTAL, sectionIndex } from "./order";
 
@@ -272,20 +273,21 @@ function ProjectLinks({ project: p, dict }: { project: Project; dict: Dictionary
   );
 }
 
+// Tarjeta de la marca con los colores del proyecto (paraguas): acento, superficie y filete del proyecto.
 function OtherProject({ project: p, lang, dict }: { project: Project; lang: Locale; dict: Dictionary }) {
   return (
-    <article
+    <Tarjeta
       data-project={p.slug}
-      className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6 border border-p-borde bg-p-fondo px-6 py-8 text-p-texto sm:px-10"
+      acento="var(--p-primario)"
+      superficie="var(--p-fondo)"
+      linea="var(--p-borde)"
+      className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6 px-6 py-8 text-p-texto sm:px-10"
     >
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
         <span className="font-mono text-sm text-p-texto-2">
           {dict.projects.other} · <Nums>{tr(p.context, lang)}</Nums>
         </span>
-        <div className="flex flex-col gap-4">
-          <AccentBar />
-          <h3 className="font-display engordada-sub text-3xl leading-tight">{p.title}</h3>
-        </div>
+        <h3 className="font-display engordada-sub text-3xl leading-tight">{p.title}</h3>
         <p className="leading-relaxed text-p-texto-2">{tr(p.summary, lang)}</p>
         <p className="text-[15px] leading-relaxed text-p-texto-2">
           <span className="font-semibold text-p-texto">{dict.projects.learned}: </span>
@@ -300,9 +302,6 @@ function OtherProject({ project: p, lang, dict }: { project: Project; lang: Loca
         </ul>
         <ProjectLinks project={p} dict={dict} />
       </div>
-    </article>
+    </Tarjeta>
   );
 }
-
-// Línea de acento de 96 × 4 antes de un subtítulo, en el color del proyecto.
-const AccentBar = () => <span aria-hidden className="block h-1 w-24 bg-p-primario" />;

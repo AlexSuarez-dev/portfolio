@@ -1,7 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { LangSwitcher } from "../ui/LangSwitcher";
+import { LavaProgreso } from "../ui/LavaProgreso";
 import { MobileMenu } from "../ui/MobileMenu";
+import { NavLinks } from "../ui/NavLinks";
 import { Ojo } from "../ui/Ojo";
 import { buttonStyles, cn } from "../ui/primitives";
 import { ThemeToggle } from "../ui/ThemeToggle";
@@ -9,11 +11,14 @@ import { ThemeToggle } from "../ui/ThemeToggle";
 // Orden del menú. Cada `id` debe coincidir con el id de su sección.
 const navIds = ["projects", "experience", "skills", "about", "contact"] as const;
 
-/** Firma horizontal de la marca: ojo del dragón + ALEX MS en Syne Mono engordada. */
-export function Firma({ className }: { className?: string }) {
+/**
+ * Firma horizontal de la marca: ojo del dragón + ALEX MS en Syne Mono engordada.
+ * `encender`: el ojo se enciende una vez al cargar (solo en la cabecera).
+ */
+export function Firma({ className, encender }: { className?: string; encender?: boolean }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <Ojo className="h-7 w-7 shrink-0 text-carmesi" />
+      <Ojo className={cn("h-7 w-7 shrink-0 text-carmesi", encender && "ojo-encender")} />
       <span className="font-display engordada text-[17px] leading-none whitespace-nowrap text-tinta sm:text-[19px]">ALEX MS</span>
     </span>
   );
@@ -26,19 +31,11 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     <header className="sticky top-0 z-50 border-b border-linea bg-fondo/90 backdrop-blur-md">
       <div className="relative mx-auto flex min-h-[68px] max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" aria-label={dict.nav.home} className="flex min-h-11 items-center">
-          <Firma />
+          <Firma encender />
         </a>
 
         <nav aria-label={dict.nav.primary} className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[15px] text-parrafo">
-            {items.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="inline-flex min-h-11 items-center transition-colors hover:text-tinta">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <NavLinks items={items} />
         </nav>
 
         <div className="flex items-center gap-2">
@@ -51,6 +48,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           </span>
           <MobileMenu items={items} openLabel={dict.nav.open} closeLabel={dict.nav.close} />
         </div>
+        <LavaProgreso />
       </div>
     </header>
   );

@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { tr, type Dictionary } from "@/i18n/dictionaries";
 import { BrandIcon, type BrandIconName } from "../ui/BrandIcon";
 import { Photo } from "../ui/Photo";
+import { Tarjeta } from "../ui/Tarjeta";
 import { Nums, Section, SectionHeading, SubHeading, Visor } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
 import { SECTION_TOTAL, sectionIndex } from "./order";
@@ -17,7 +18,8 @@ const habitIcons: Record<string, BrandIconName> = {
 
 /**
  * Sobre mí (pilar carmesí) y cómo trabajo (pilar blanco: el de los hábitos;
- * en el tema hueso cae a tinta, como manda la marca).
+ * en el tema hueso cae a tinta, como manda la marca). Los hábitos van en las
+ * tarjetas de la marca, que entran en pila una detrás de otra.
  */
 export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
@@ -49,12 +51,11 @@ export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       <div className="flex flex-col gap-8">
         <SubHeading tone="blanco">{dict.about.habits}</SubHeading>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-3 md:gap-8">
           {habits.map((habit, i) => {
             const icon = habitIcons[habit.id];
             return (
-              <Reveal key={habit.id} delay={i * 0.06} className="h-full">
-                <article className="flex h-full flex-col gap-4 border border-linea bg-superficie p-6">
+              <Tarjeta key={habit.id} orden={i} acento="var(--pilar-blanco)" className="flex h-full flex-col gap-4 p-6 pt-7">
                   <div className="flex items-center justify-between">
                     {icon ? <BrandIcon name={icon} className="size-11 text-pilar-blanco" /> : <span />}
                     <span aria-hidden className="font-mono text-sm font-bold text-suave">
@@ -63,18 +64,7 @@ export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   </div>
                   <h3 className="font-display engordada-sub text-xl leading-snug text-tinta">{tr(habit.title, lang)}</h3>
                   <p className="text-[15px] leading-relaxed text-parrafo">{tr(habit.text, lang)}</p>
-                  {habit.photoLabel !== undefined && (
-                    <Photo
-                      src={habit.photo}
-                      alt={tr(habit.title, lang)}
-                      label={habit.photoLabel}
-                      pendingText={dict.photo.pending}
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="mt-auto aspect-[4/3]"
-                    />
-                  )}
-                </article>
-              </Reveal>
+              </Tarjeta>
             );
           })}
         </div>

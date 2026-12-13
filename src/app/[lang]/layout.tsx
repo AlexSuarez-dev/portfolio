@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, JetBrains_Mono, Syne_Mono } from "next/font/google
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/sections/Contact";
 import { Header } from "@/components/sections/Header";
+import { BarraLava } from "@/components/ui/BarraLava";
 import { FeedbackWidget } from "@/components/ui/FeedbackWidget";
 import { Providers } from "@/components/ui/Providers";
 import { profile } from "@/content/profile";
@@ -77,7 +78,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
         {/* Sin JavaScript, el contenido que aparece al hacer scroll se ve igual. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-visto] .escama-llena{fill-opacity:1!important}.forja{--forja:108%!important}.tarjeta[data-pila]{transform:none!important;opacity:1!important;filter:none!important}`}</style>
         </noscript>
       </head>
       <body className="min-h-svh overflow-x-hidden">
@@ -89,6 +90,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </a>
         <Providers>
           <Header lang={lang} dict={dict} />
+          <BarraLava />
           <main id="main">{children}</main>
           <Footer dict={dict} />
           <FeedbackWidget lang={lang} labels={dict.feedback} />

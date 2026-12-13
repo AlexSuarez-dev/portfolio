@@ -3,12 +3,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon } from "./icons";
+import { esActiva, SECCIONES, useSeccionActiva } from "./useSeccionActiva";
 
 type Item = { href: string; label: string };
 
 /** Menú desplegable para móvil (se oculta a partir de pantallas grandes). */
 export function MobileMenu({ items, openLabel, closeLabel }: { items: Item[]; openLabel: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
+  const activa = useSeccionActiva(SECCIONES);
 
   // Cerrar con la tecla Escape.
   useEffect(() => {
@@ -47,7 +49,8 @@ export function MobileMenu({ items, openLabel, closeLabel }: { items: Item[]; op
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="font-display engordada-sub flex min-h-12 items-center border-b border-linea text-xl text-tinta last:border-0"
+                    aria-current={esActiva(item.href, activa) ? "location" : undefined}
+                    className="font-display engordada-sub flex min-h-12 items-center gap-3 border-b border-linea text-xl text-tinta last:border-0 aria-[current]:before:block aria-[current]:before:h-5 aria-[current]:before:w-1 aria-[current]:before:bg-carmesi aria-[current]:before:content-['']"
                   >
                     {item.label}
                   </a>

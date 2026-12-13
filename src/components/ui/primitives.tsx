@@ -1,4 +1,6 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Cuenta } from "./Cuenta";
+import { Visto } from "./Visto";
 
 // Une clases ignorando valores vacíos.
 export const cn = (...classes: (string | false | null | undefined)[]) =>
@@ -49,23 +51,28 @@ export function Nums({ children }: { children: string }) {
 // Forma de la escama de la marca (caja de 44 × 30).
 const ESCAMA = "M3 4 Q22 -3 41 4 L36 21 Q22 31 8 21 Z";
 
-/** Una escama: rellena (hecho) o solo contorno (pendiente). Toma el color del texto. */
-export function Escama({ done, className }: { done: boolean; className?: string }) {
+/**
+ * Una escama: rellena (hecho) o solo contorno (pendiente). Toma el color del texto.
+ * Las rellenas llevan `escama-llena`: dentro de <Visto> se rellenan una a una (`i` = orden).
+ */
+export function Escama({ done, i = 0, className }: { done: boolean; i?: number; className?: string }) {
   return (
-    <svg viewBox="-2 -2 48 34" aria-hidden className={cn("h-[15px] w-[22px] shrink-0", className)}>
-      <path d={ESCAMA} fill={done ? "currentColor" : "none"} stroke="currentColor" strokeWidth={done ? 0 : 2.5} strokeLinejoin="round" />
+    <svg viewBox="-2 -2 48 34" aria-hidden className={cn("h-[15px] w-[22px] shrink-0 overflow-visible", className)}>
+      {/* contorno siempre; el relleno de las hechas es el que se anima */}
+      <path d={ESCAMA} fill="none" stroke="currentColor" strokeWidth={done ? 0 : 2.5} strokeLinejoin="round" />
+      {done && <path d={ESCAMA} fill="currentColor" className="escama-llena" style={{ "--i": i } as CSSProperties} />}
     </svg>
   );
 }
 
-/** Fila de escamas de progreso: `done` de `total` rellenas. */
+/** Fila de escamas de progreso: `done` de `total` rellenas, que se rellenan una a una al aparecer. */
 export function Escamas({ total, done, tone = "carmesi", className }: { total: number; done: number; tone?: Tone; className?: string }) {
   return (
-    <span aria-hidden className={cn("flex items-center gap-1.5", toneText[tone], className)}>
+    <Visto className={cn("flex items-center gap-1.5", toneText[tone], className)}>
       {Array.from({ length: total }, (_, i) => (
-        <Escama key={i} done={i < done} />
+        <Escama key={i} done={i < done} i={i} />
       ))}
-    </span>
+    </Visto>
   );
 }
 
@@ -159,7 +166,9 @@ export function Cifra({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <span className={cn("text-[15px]", labelClassName)}>{label}</span>
       <span className="flex items-baseline gap-2">
-        <span className={cn("font-mono text-5xl leading-none font-bold tracking-[-0.02em] sm:text-6xl", valueClassName)}>{value}</span>
+        <span className={cn("font-mono text-5xl leading-none font-bold tracking-[-0.02em] sm:text-6xl", valueClassName)}>
+          <Cuenta value={value} />
+        </span>
         {unit && <span className={cn("font-mono text-sm font-bold tracking-[0.04em] uppercase", unitClassName)}>{unit}</span>}
       </span>
     </div>
@@ -169,7 +178,7 @@ export function Cifra({
 /** Contenedor de sección con ancho máximo y márgenes laterales. */
 export function Section({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn("border-t border-linea", className)}>
+    <section id={id} className={cn("overflow-x-clip border-t border-linea", className)}>
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-16 px-5 py-20 sm:px-8 sm:py-24">{children}</div>
     </section>
   );
@@ -179,7 +188,7 @@ type ButtonLinkProps = ComponentProps<"a"> & { variant?: "primary" | "ghost" };
 
 // Botones rectos (radio 0). Principal: carmesí con texto blanco (4,9:1).
 export const buttonStyles = {
-  base: "inline-flex min-h-12 items-center justify-center gap-2 px-5 text-base font-semibold transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+  base: "btn-brasa inline-flex min-h-12 items-center justify-center gap-2 px-5 text-base font-semibold transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
   primary: "bg-carmesi text-white hover:bg-carmesi-hondo",
   ghost: "border border-suave text-tinta hover:border-tinta hover:bg-superficie",
 };
