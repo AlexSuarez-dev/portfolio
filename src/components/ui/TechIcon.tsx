@@ -18,7 +18,7 @@ import { TbCloud, TbDatabase, TbServer } from "react-icons/tb";
 import { tech, type TechId } from "@/content/tech";
 import { cn } from "./primitives";
 
-// Logos oficiales (Simple Icons), en un solo color para que encajen con la paleta.
+// Logos oficiales (Simple Icons), en un solo color plano para que encajen con la marca.
 // SQL Server, Oracle Cloud y Java Servlets no están en Simple Icons: llevan un icono genérico.
 const icons: Record<TechId, IconType> = {
   java: SiOpenjdk,
@@ -41,16 +41,20 @@ const icons: Record<TechId, IconType> = {
 };
 
 /**
- * Logo de una tecnología.
- * - `size="sm"`: casilla de 44 px; el nombre sale al pasar el ratón y lo leen los lectores de pantalla.
- * - `size="lg"`: casilla de 56 px con el nombre debajo (sección Stack).
+ * Logo de una tecnología en una casilla recta.
+ * - `size="sm"`: 44 px; el nombre sale al pasar el ratón y lo leen los lectores de pantalla.
+ * - `size="lg"`: 56 px con el nombre debajo (sección Stack).
+ * - `tone="project"`: usa los colores de la ficha del proyecto en la que está.
  */
-export function TechTile({ id, size = "sm" }: { id: TechId; size?: "sm" | "lg" }) {
+export function TechTile({ id, size = "sm", tone = "brand" }: { id: TechId; size?: "sm" | "lg"; tone?: "brand" | "project" }) {
   const Icon = icons[id];
   const name = tech[id];
   const box = cn(
-    "grid place-items-center border border-line-strong bg-bg text-muted transition-[color,border-color,box-shadow,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-accent group-hover:text-fg group-hover:shadow-[0_0_18px_-6px_rgb(255_46_59/0.6)]",
-    size === "sm" ? "size-11 rounded-[10px]" : "size-14 rounded-[14px]",
+    "grid place-items-center border transition-colors duration-200",
+    tone === "brand"
+      ? "border-linea bg-fondo text-suave group-hover:border-tinta group-hover:text-tinta"
+      : "border-p-borde bg-p-superficie text-p-texto-2 group-hover:border-p-texto-2 group-hover:text-p-texto",
+    size === "sm" ? "size-11" : "size-14",
   );
 
   if (size === "sm") {
@@ -69,7 +73,7 @@ export function TechTile({ id, size = "sm" }: { id: TechId; size?: "sm" | "lg" }
       <span className={box} aria-hidden>
         <Icon className="size-7" />
       </span>
-      <span className="text-sm leading-tight text-muted transition-colors group-hover:text-fg">{name}</span>
+      <span className="text-sm leading-tight text-suave transition-colors group-hover:text-tinta">{name}</span>
     </li>
   );
 }

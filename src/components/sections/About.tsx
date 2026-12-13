@@ -1,48 +1,68 @@
-import { habits, hobbies } from "@/content/personal";
+import { habits } from "@/content/personal";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/i18n/config";
 import { tr, type Dictionary } from "@/i18n/dictionaries";
+import { BrandIcon, type BrandIconName } from "../ui/BrandIcon";
 import { Photo } from "../ui/Photo";
-import { Label, SectionHeading } from "../ui/primitives";
+import { Nums, Section, SectionHeading, SubHeading, Visor } from "../ui/primitives";
 import { Reveal } from "../ui/Reveal";
+import { SECTION_TOTAL, sectionIndex } from "./order";
 
-/** Sobre mí, cómo trabajo (hábitos) y fuera del código (hobbies). */
+// Icono de la marca para cada hábito (ver content/personal.ts). Sin entrada, no lleva icono.
+const habitIcons: Record<string, BrandIconName> = {
+  learning: "habitos",
+  restless: "ia",
+  discipline: "gym",
+};
+
+/**
+ * Sobre mí (pilar carmesí) y cómo trabajo (pilar blanco: el de los hábitos;
+ * en el tema hueso cae a tinta, como manda la marca).
+ */
 export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
-    <section id="about" className="border-t border-line">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-14 px-5 py-20 sm:px-8 sm:py-24">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:gap-16">
-          <Reveal className="flex flex-col gap-6">
-            <SectionHeading label={dict.about.label} title={dict.about.title} />
-            <div className="flex max-w-[680px] flex-col gap-5 text-lg leading-relaxed text-muted">
-              {profile.about[lang].map((paragraph, i) => (
-                <p key={i} className={i === 0 ? "text-fg" : undefined}>
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
+    <Section id="about">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,340px)] md:gap-16">
+        <Reveal className="flex flex-col gap-10">
+          <SectionHeading index={sectionIndex.about} total={SECTION_TOTAL} title={dict.about.title} />
+          <div className="flex max-w-[680px] flex-col gap-5 text-lg leading-relaxed text-parrafo">
+            {profile.about[lang].map((paragraph, i) => (
+              <p key={i} className={i === 0 ? "text-tinta" : undefined}>
+                <Nums>{paragraph}</Nums>
+              </p>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal delay={0.08} className="self-end">
+          <Visor className="max-w-sm">
             <Photo
               src={profile.photo}
               alt={dict.about.photoAlt}
               label="retrato"
               pendingText={dict.photo.pending}
               sizes="(min-width: 768px) 320px, 100vw"
-              className="aspect-[4/5] max-w-sm"
+              className="aspect-[4/5]"
             />
-          </Reveal>
-        </div>
+          </Visor>
+        </Reveal>
+      </div>
 
-        <div className="flex flex-col gap-5">
-          <Label>{dict.about.habits}</Label>
-          <div className="grid gap-5 md:grid-cols-3">
-            {habits.map((habit, i) => (
+      <div className="flex flex-col gap-8">
+        <SubHeading tone="blanco">{dict.about.habits}</SubHeading>
+        <div className="grid gap-4 md:grid-cols-3">
+          {habits.map((habit, i) => {
+            const icon = habitIcons[habit.id];
+            return (
               <Reveal key={habit.id} delay={i * 0.06} className="h-full">
-                <article className="card flex h-full flex-col gap-3 p-6">
-                  <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="text-[19px] font-semibold tracking-[-0.02em]">{tr(habit.title, lang)}</h3>
-                  <p className="text-[15px] leading-relaxed text-muted">{tr(habit.text, lang)}</p>
+                <article className="flex h-full flex-col gap-4 border border-linea bg-superficie p-6">
+                  <div className="flex items-center justify-between">
+                    {icon ? <BrandIcon name={icon} className="size-11 text-pilar-blanco" /> : <span />}
+                    <span aria-hidden className="font-mono text-sm font-bold text-suave">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="font-display engordada-sub text-xl leading-snug text-tinta">{tr(habit.title, lang)}</h3>
+                  <p className="text-[15px] leading-relaxed text-parrafo">{tr(habit.text, lang)}</p>
                   {habit.photoLabel !== undefined && (
                     <Photo
                       src={habit.photo}
@@ -50,40 +70,15 @@ export function About({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                       label={habit.photoLabel}
                       pendingText={dict.photo.pending}
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="mt-2 aspect-[4/3] rounded-xl"
+                      className="mt-auto aspect-[4/3]"
                     />
                   )}
                 </article>
               </Reveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-5">
-          <Label>{dict.about.hobbies}</Label>
-          <div className="grid gap-5 md:grid-cols-2">
-            {hobbies.map((hobby, i) => (
-              <Reveal key={hobby.id} delay={i * 0.06}>
-                <article className="card group overflow-hidden">
-                  <Photo
-                    src={hobby.photo}
-                    alt={tr(hobby.title, lang)}
-                    label={hobby.photoLabel}
-                    pendingText={dict.photo.pending}
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    framed={false}
-                    className="aspect-[16/9] border-b border-line"
-                  />
-                  <div className="flex flex-col gap-2 px-6 py-5">
-                    <h3 className="text-2xl font-semibold tracking-[-0.03em]">{tr(hobby.title, lang)}</h3>
-                    <p className="text-[15px] leading-relaxed text-muted">{tr(hobby.text, lang)}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

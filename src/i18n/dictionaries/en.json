@@ -16,13 +16,13 @@
     "skip": "Skip to content",
     "home": "Go to top"
   },
-  "intro": { "welcome": "welcome to my portfolio", "skip": "Skip intro" },
   "theme": { "toggle": "Switch between light and dark theme" },
   "lang": { "label": "Language" },
   "hero": {
     "live": "NutriApp in production",
     "cv": "Download CV",
-    "projects": "See projects"
+    "projects": "See projects",
+    "logoAlt": "ALEX MS brand logo: an S-shaped eastern dragon in crimson on black"
   },
   "projects": {
     "featured": "Featured project",

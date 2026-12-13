@@ -1,19 +1,20 @@
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, JetBrains_Mono, Syne_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/sections/Contact";
 import { Header } from "@/components/sections/Header";
 import { FeedbackWidget } from "@/components/ui/FeedbackWidget";
-import { Intro } from "@/components/ui/Intro";
 import { Providers } from "@/components/ui/Providers";
 import { profile } from "@/content/profile";
 import { defaultLocale, hasLocale, locales, ogLocales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
 
-// Tipografías: Geist (texto y titulares) y Geist Mono (etiquetas, datos).
-// Vienen del paquete `geist` como fuentes locales: no dependen de Google Fonts.
+// Tipografías de la marca. next/font las descarga en el build y las sirve
+// desde el propio dominio (sin peticiones a Google al visitar la web).
+const syneMono = Syne_Mono({ weight: "400", subsets: ["latin"], variable: "--font-syne-mono" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 // Genera /es, /ca y /en como páginas estáticas en el build.
 export function generateStaticParams() {
@@ -51,15 +52,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
+// Color de la barra del navegador en móvil: noche (el tema por defecto de la marca).
 export const viewport: Viewport = {
-  themeColor: "#0a0807",
+  themeColor: "#101114",
 };
 
-// Se ejecuta antes de pintar:
-// 1. Tema: el guardado o, por defecto, el oscuro (es el de la marca).
-// 2. Intro: solo la primera visita de la sesión, sin #ancla y sin
-//    "reducir movimiento". Cualquier interacción la corta al momento.
-const headScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");d.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}try{if(!sessionStorage.getItem("intro")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.setAttribute("data-intro","play");var done=function(){d.setAttribute("data-intro","done")};setTimeout(done,1800);["pointerdown","keydown","wheel","touchstart"].forEach(function(e){addEventListener(e,done,{once:true,passive:true})})}}catch(e){}})()`;
+// Se ejecuta antes de pintar para que no parpadee el tema:
+// el guardado o, por defecto, el oscuro (noche).
+const headScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}})()`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -71,7 +71,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       lang={lang}
       data-theme="dark"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
+      className={`${syneMono.variable} ${bricolage.variable} ${jetbrains.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript }} />
@@ -83,11 +83,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-svh overflow-x-hidden">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-[10px] focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-tinta focus:px-4 focus:py-2 focus:text-fondo"
         >
           {dict.nav.skip}
         </a>
-        <Intro skipLabel={dict.intro.skip} />
         <Providers>
           <Header lang={lang} dict={dict} />
           <main id="main">{children}</main>

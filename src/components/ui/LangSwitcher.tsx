@@ -16,7 +16,7 @@ export function LangSwitcher({ current, label }: { current: Locale; label: strin
           aria-current={locale === current ? "page" : undefined}
           className={cn(
             "grid min-h-11 min-w-9 place-items-center transition-colors",
-            locale === current ? "text-fg" : "text-muted hover:text-fg",
+            locale === current ? "text-tinta underline decoration-carmesi decoration-2 underline-offset-[6px]" : "text-suave hover:text-tinta",
           )}
         >
           {locale}
