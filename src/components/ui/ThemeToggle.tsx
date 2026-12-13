@@ -33,7 +33,7 @@ export function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="relative grid size-11 place-items-center rounded-[10px] border border-control text-fg transition-colors hover:border-fg hover:bg-surface-2"
+      className="relative grid size-11 place-items-center border border-suave text-tinta transition-colors hover:border-tinta hover:bg-superficie"
     >
       <SunIcon className="theme-icon theme-sun absolute" />
       <MoonIcon className="theme-icon theme-moon absolute" />

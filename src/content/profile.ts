@@ -105,5 +105,23 @@ export const profile = {
         en: "Team projects such as the tourism geotracking app, with React and Spring Boot.",
       },
     },
-  ] satisfies { title: Localized; place: string; period: Localized; text: Localized }[],
+    {
+      title: {
+        es: "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
+        ca: "Tècnic Superior en Desenvolupament d'Aplicacions Multiplataforma (DAM)",
+        en: "Higher Technician in Cross-Platform Application Development (DAM)",
+      },
+      place: "Escola del Treball",
+      period: { es: "2023 — 2024", ca: "2023 — 2024", en: "2023 — 2024" },
+    },
+    {
+      title: {
+        es: "Técnico Superior en Desarrollo de Aplicaciones Web, perfil Bioinformática (DAW)",
+        ca: "Tècnic Superior en Desenvolupament d'Aplicacions Web, perfil Bioinformàtica (DAW)",
+        en: "Higher Technician in Web Application Development, Bioinformatics profile (DAW)",
+      },
+      place: "Institut La Guineueta",
+      period: { es: "2021 — 2023", ca: "2021 — 2023", en: "2021 — 2023" },
+    },
+  ] satisfies { title: Localized; place: string; period: Localized; text?: Localized }[],
 };

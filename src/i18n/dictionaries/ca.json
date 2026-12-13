@@ -16,13 +16,13 @@
     "skip": "Saltar al contingut",
     "home": "Anar a l'inici"
   },
-  "intro": { "welcome": "benvingut al meu portfolio", "skip": "Saltar la intro" },
   "theme": { "toggle": "Canviar entre tema clar i fosc" },
   "lang": { "label": "Idioma" },
   "hero": {
     "live": "NutriApp en producció",
     "cv": "Descarregar CV",
-    "projects": "Veure projectes"
+    "projects": "Veure projectes",
+    "logoAlt": "Logo de la marca ALEX MS: drac oriental en S, en carmesí sobre negre"
   },
   "projects": {
     "featured": "Projecte destacat",
@@ -46,7 +46,7 @@
     "hobbies": "Fora del codi"
   },
   "contact": {
-    "title": "Parlem?",
+    "title": "Contacta'm",
     "text": "Si busques algú per a backend o vols comentar un projecte, escriu-me.",
     "write": "Escriure'm",
     "copy": "Copiar email",

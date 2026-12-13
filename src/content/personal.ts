@@ -53,8 +53,6 @@ export const habits: PersonalItem[] = [
       ca: "El gimnàs m'ha ensenyat constància: progressar a poc a poc, també els dies que no ve de gust. Aquesta mateixa mentalitat me l'emporto al codi.",
       en: "The gym has taught me consistency: making progress little by little, even on the days I don't feel like it. I bring that same mindset to my code.",
     },
-    photo: "", // TODO: "/images/personal/gym.jpg"
-    photoLabel: "gym",
   },
 ];
 

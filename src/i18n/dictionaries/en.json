@@ -16,13 +16,13 @@
     "skip": "Skip to content",
     "home": "Go to top"
   },
-  "intro": { "welcome": "welcome to my portfolio", "skip": "Skip intro" },
   "theme": { "toggle": "Switch between light and dark theme" },
   "lang": { "label": "Language" },
   "hero": {
     "live": "NutriApp in production",
     "cv": "Download CV",
-    "projects": "See projects"
+    "projects": "See projects",
+    "logoAlt": "ALEX MS brand logo: an S-shaped eastern dragon in crimson on black"
   },
   "projects": {
     "featured": "Featured project",
@@ -46,7 +46,7 @@
     "hobbies": "Away from the code"
   },
   "contact": {
-    "title": "Let's talk?",
+    "title": "Contact me",
     "text": "If you're looking for someone for a backend role or want to chat about a project, drop me a line.",
     "write": "Email me",
     "copy": "Copy email",

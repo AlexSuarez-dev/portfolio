@@ -16,14 +16,46 @@ export type Screen = {
   live?: boolean;
 };
 
-/** Datos de la pantalla de inicio de NutriApp que se "cargan" en la web. */
+/**
+ * Datos de la pantalla de inicio de NutriApp que se "cargan" en la web.
+ * Los textos son los de la app (en castellano), como en una captura.
+ */
 export type AppDemo = {
   date: string;
   kcal: number;
   kcalGoal: number;
-  macros: { label: string; value: number; goal: number; color: string }[];
-  meal: { name: string; detail: string };
-  tabs: string[];
+  macros: { label: string; value: number; goal: number; color: "proteina" | "carbos" | "grasa" }[];
+  meal: { name: string; kcal: number; protein: number; carbs: number; fat: number };
+  labels: { overline: string; remaining: string; consumed: string; progress: string; meals: string; records: string };
+};
+
+/**
+ * Paleta propia de un proyecto. Se aplica solo dentro de su ficha: el proyecto
+ * se ve con sus colores, bajo el paraguas de la marca (estructura y tipografía).
+ * `texto` y `texto2` deben tener contraste AA sobre `fondo` y `superficie`.
+ */
+export type ProjectPalette = {
+  fondo: string; // fondo de la ficha
+  superficie: string; // tarjetas
+  elevada: string; // tarjetas dentro de tarjetas
+  borde: string;
+  bordeFoco: string;
+  pista: string; // pista de anillos y barras
+  primario: string; // color de marca del proyecto (cifras, líneas, barras)
+  sobrePrimario: string;
+  texto: string;
+  texto2: string;
+  texto3: string; // solo para detalles grandes o decorativos
+  proteina?: string;
+  carbos?: string;
+  grasa?: string;
+  halo?: string; // intensidad del resplandor de las barras (p. ej. "60%")
+};
+
+export type ProjectTheme = {
+  logo?: { src: string; alt: Localized };
+  dark: ProjectPalette; // con el tema noche de la web
+  light: ProjectPalette; // con el tema hueso
 };
 
 export type Project = {
@@ -38,6 +70,8 @@ export type Project = {
   repo?: string; // URL de GitHub (déjalo sin poner si es privado)
   demo?: string; // URL de la demo, si existe
   privateRepo?: boolean; // muestra "repositorio privado" en vez del enlace
+  theme?: ProjectTheme; // sin tema, la ficha usa los colores de la marca
+  cifra?: { label: Localized; value: string; unit: string }; // dato grande de la ficha
   // Solo para el proyecto destacado:
   screens?: Screen[];
   appDemo?: AppDemo;
@@ -70,8 +104,55 @@ export const projects: Project[] = [
     stack: ["java", "springBoot", "springSecurity", "reactNative", "typescript", "mysql", "docker", "oracleCloud", "cloudflare"],
     privateRepo: true,
 
+    // Identidad de NutriApp, copiada de su sistema de diseño
+    // (nutriapp/frontend/src/theme/tokens.ts: "Dark Performance" y su versión clara).
+    theme: {
+      logo: {
+        src: "/images/projects/nutriapp-logo.png",
+        alt: { es: "Logo de NutriApp", ca: "Logo de NutriApp", en: "NutriApp logo" },
+      },
+      dark: {
+        fondo: "#090D16",
+        superficie: "#111827",
+        elevada: "#1E293B",
+        borde: "#1E293B",
+        bordeFoco: "#334155",
+        pista: "#1E293B",
+        primario: "#10B981",
+        sobrePrimario: "#042F2E",
+        texto: "#F8FAFC",
+        texto2: "#94A3B8",
+        texto3: "#64748B",
+        proteina: "#3B82F6",
+        carbos: "#F59E0B",
+        grasa: "#EF4444",
+        halo: "60%",
+      },
+      light: {
+        fondo: "#F3F6F4",
+        superficie: "#FFFFFF",
+        elevada: "#F8FAFC",
+        borde: "#E2E8F0",
+        bordeFoco: "#CBD5E1",
+        pista: "#E2E8F0",
+        primario: "#059669",
+        sobrePrimario: "#042F2E",
+        texto: "#0F172A",
+        texto2: "#475569",
+        texto3: "#64748B",
+        proteina: "#0284C7",
+        carbos: "#D97706",
+        grasa: "#E11D48",
+        halo: "33%",
+      },
+    },
+    cifra: {
+      label: { es: "Proyecto personal, en solitario", ca: "Projecte personal, en solitari", en: "Personal project, built solo" },
+      value: "250+",
+      unit: "commits",
+    },
+
     // Los tres pilares. El del centro es la pantalla de inicio animada.
-    // TODO: guarda las otras dos capturas en public/images/projects/ y pon su ruta en `src`.
     screens: [
       {
         title: { es: "Registro con IA", ca: "Registre amb IA", en: "AI meal logging" },
@@ -81,11 +162,11 @@ export const projects: Project[] = [
           en: "A photo or a sentence, and the app works out the meal's macros.",
         },
         image: {
-          src: "", // TODO: "/images/projects/nutriapp-registro.jpg"
+          src: "/images/projects/nutriapp-registro.webp",
           alt: {
-            es: "Pantalla de registro de comidas de NutriApp",
-            ca: "Pantalla de registre d'àpats de NutriApp",
-            en: "NutriApp meal logging screen",
+            es: "NutriApp tras analizar un plato: huevos fritos con salchichas y patatas, con los macros de cada ingrediente y 891 kcal en total",
+            ca: "NutriApp després d'analitzar un plat: ous ferrats amb salsitxes i patates, amb els macros de cada ingredient i 891 kcal en total",
+            en: "NutriApp after analysing a plate: fried eggs with sausages and chips, with each ingredient's macros and 891 kcal in total",
           },
         },
       },
@@ -106,28 +187,36 @@ export const projects: Project[] = [
           en: "It knows your preferences and allergies before recommending anything.",
         },
         image: {
-          src: "", // TODO: "/images/projects/nutriapp-chat.jpg"
+          src: "/images/projects/nutriapp-chat.webp",
           alt: {
-            es: "Pantalla del chat con IA de NutriApp",
-            ca: "Pantalla del xat amb IA de NutriApp",
-            en: "NutriApp AI chat screen",
+            es: "Chat de NutriApp: a «¿Qué ceno hoy?» responde con pechuga de pollo con arroz y ensalada según los macros que te quedan",
+            ca: "Xat de NutriApp: a «Què sopo avui?» respon amb pit de pollastre amb arròs i amanida segons els macros que et queden",
+            en: "NutriApp chat: asked “What should I have for dinner?”, it suggests chicken breast with rice and salad based on your remaining macros",
           },
         },
       },
     ],
 
-    // Datos reales de la pantalla de inicio (captura del 27 de octubre).
+    // Datos reales de la pantalla de inicio (captura del 27 de octubre),
+    // dibujados con el diseño actual de la app.
     appDemo: {
       date: "Hoy, 27 oct",
       kcal: 582,
       kcalGoal: 2863,
       macros: [
-        { label: "Proteína", value: 45, goal: 140, color: "#3b6fe0" },
-        { label: "Carbohidratos", value: 55, goal: 425, color: "#e8a933" },
-        { label: "Grasa", value: 19, goal: 67, color: "#e5533a" },
+        { label: "Proteína", value: 45, goal: 140, color: "proteina" },
+        { label: "Carbos", value: 55, goal: 425, color: "carbos" },
+        { label: "Grasa", value: 19, goal: 67, color: "grasa" },
       ],
-      meal: { name: "Pasta con salmón y atún", detail: "582 kcal · 45g prot · 55g carb · 19g grasa" },
-      tabs: ["Home", "Chat", "Perfil"],
+      meal: { name: "Pasta con salmón y atún", kcal: 582, protein: 45, carbs: 55, fat: 19 },
+      labels: {
+        overline: "Resumen diario",
+        remaining: "Restantes",
+        consumed: "Consumidas hoy",
+        progress: "Progreso",
+        meals: "Comidas de hoy",
+        records: "1 registro",
+      },
     },
 
     facts: [

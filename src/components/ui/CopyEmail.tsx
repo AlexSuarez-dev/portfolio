@@ -26,7 +26,7 @@ export function CopyEmail({ email, copyLabel, copiedLabel }: { email: string; co
       className={cn(buttonStyles.base, buttonStyles.ghost, "font-mono text-[15px] font-normal break-all")}
     >
       {email}
-      {copied ? <CheckIcon className="text-accent" /> : <CopyIcon />}
+      {copied ? <CheckIcon className="text-carmesi" /> : <CopyIcon />}
       <span className="sr-only" aria-live="polite">
         {copied ? copiedLabel : copyLabel}
       </span>
