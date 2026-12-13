@@ -659,11 +659,6 @@ section[id],
   fill: color-mix(in srgb, var(--t-linea, var(--linea)) 30%, var(--t-acento) 70%);
 }
 .tarjeta-cresta .brillo {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.tarjeta:hover .tarjeta-cresta .brillo,
-.tarjeta:focus-within .tarjeta-cresta .brillo {
   opacity: 1;
 }
 .tarjeta[data-pila="detras"] {
@@ -678,20 +673,32 @@ section[id],
     filter 0.45s ease;
   transition-delay: var(--pila-retraso, 0s);
 }
-.tarjeta[data-pila="delante"] .tarjeta-cresta .brillo {
-  animation: brillo-entra 1.4s calc(var(--pila-retraso, 0s) + 0.35s) ease-out both;
+
+
+/* Brasas al final de la página: suben desde abajo y se apagan. Solo movimiento. */
+.brasas {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70%;
+  overflow: hidden;
 }
-@keyframes brillo-entra {
-  0% {
-    opacity: 0;
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+.brasa {
+  position: absolute;
+  bottom: -8px;
+  width: var(--t, 3px);
+  height: var(--t, 3px);
+  background: #ff9a4d;
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--carmesi) 80%, transparent);
+  opacity: 0;
+  animation: brasa-sube var(--d, 7s) var(--r, 0s) linear infinite;
 }
-.tarjeta:hover .tarjeta-cresta .brillo {
-  animation: none;
+@keyframes brasa-sube {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  60% { opacity: 0.8; }
+  100% { transform: translate(var(--x, 20px), -420px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brasas { display: none; }
 }

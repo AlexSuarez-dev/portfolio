@@ -22,9 +22,7 @@ export const profile = {
   // y escribe aquí "/cv/cv-alejandro-manzanares.pdf".
   cv: "",
 
-  // TODO: guarda tu foto como public/images/personal/retrato.jpg
-  // y escribe aquí "/images/personal/retrato.jpg".
-  photo: "",
+  photo: "/images/personal/retrato.webp",
 
   // Se usa en el SEO y en la imagen que aparece al compartir el enlace.
   role: {
@@ -35,9 +33,9 @@ export const profile = {
 
   // Línea grande bajo tu nombre en el inicio.
   headline: {
-    es: "Backend con Java y Spring Boot · Ingeniería Informática en la UAB",
-    ca: "Backend amb Java i Spring Boot · Enginyeria Informàtica a la UAB",
-    en: "Backend with Java and Spring Boot · Computer Engineering at UAB",
+    es: "Backend Developer · AI Integration · Ingeniería Informática en la UAB",
+    ca: "Backend Developer · AI Integration · Enginyeria Informàtica a la UAB",
+    en: "Backend Developer · AI Integration · Computer Engineering at UAB",
   } satisfies Localized,
 
   tagline: {

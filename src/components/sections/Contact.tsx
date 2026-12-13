@@ -1,5 +1,6 @@
 import { profile } from "@/content/profile";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { Brasas } from "../ui/Brasas";
 import { Circuito } from "../ui/Circuito";
 import { CopyEmail } from "../ui/CopyEmail";
 import { Forja } from "../ui/Forja";
@@ -14,6 +15,7 @@ import { SECTION_TOTAL, sectionIndex } from "./order";
 export function Contact({ dict }: { dict: Dictionary }) {
   return (
     <section id="contact" className="atm-carmesi relative overflow-hidden border-t border-linea">
+      <Brasas />
       <Circuito flip className="absolute right-0 bottom-0 hidden w-[520px] opacity-90 lg:block" />
       <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-16 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1fr)_340px]">
         <Reveal className="flex flex-col items-start gap-8">
