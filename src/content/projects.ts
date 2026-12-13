@@ -86,6 +86,7 @@ export const projects: Project[] = [
     title: "NutriApp",
     featured: true,
     live: true,
+    demo: "https://nutriapp-ia.com",
     context: {
       es: "Personal · en solitario · 250+ commits",
       ca: "Personal · en solitari · 250+ commits",
