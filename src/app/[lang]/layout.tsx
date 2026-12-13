@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, JetBrains_Mono, Syne_Mono } from "next/font/google
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/sections/Contact";
 import { Header } from "@/components/sections/Header";
+import { Analytics } from "@vercel/analytics/next";
 import { BarraLava } from "@/components/ui/BarraLava";
 import { FeedbackWidget } from "@/components/ui/FeedbackWidget";
 import { Providers } from "@/components/ui/Providers";
@@ -94,6 +95,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <main id="main">{children}</main>
           <Footer dict={dict} />
           <FeedbackWidget lang={lang} labels={dict.feedback} />
+          <Analytics />
         </Providers>
       </body>
     </html>
